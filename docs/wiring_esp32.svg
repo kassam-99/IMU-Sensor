@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="450" viewBox="0 0 760 450">
+  <rect width="760" height="450" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="bold" fill="#111827">MPU6050 to ESP32 wiring</text>
+  <text x="24" y="58" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">Applies to: ESP32_Gripper_Payload and ESP32_Gripper_Teach — both call Wire.begin(21, 22), I2C at 400 kHz.</text>
+  <text x="24" y="74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a">Also valid for the demo sketches on ESP32 (same pins by default). ESP32_Gripper_Sensor: see gripper diagram.</text>
+
+  <!-- MPU6050 component -->
+  <rect x="60" y="100" width="190" height="210" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="155" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">MPU6050</text>
+  <text x="155" y="141" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">GY-521 breakout</text>
+
+  <!-- ESP32 component -->
+  <rect x="520" y="100" width="190" height="210" rx="10" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/>
+  <text x="615" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827">ESP32</text>
+  <text x="615" y="141" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">dev board (WROOM)</text>
+
+  <!-- Wires -->
+  <path d="M250 160 H520" stroke="#ea580c" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M250 190 H520" stroke="#111827" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M250 220 H520" stroke="#ca8a04" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M250 250 H520" stroke="#2563eb" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M250 280 H520" stroke="#111827" stroke-width="3" fill="none" stroke-linejoin="round"/>
+
+  <!-- Wire labels -->
+  <text x="385" y="154" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="6">3.3 V</text>
+  <text x="385" y="184" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" paint-order="stroke" stroke="#ffffff" stroke-width="6">GND</text>
+  <text x="385" y="214" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ca8a04" paint-order="stroke" stroke="#ffffff" stroke-width="6">SCL</text>
+  <text x="385" y="244" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="6">SDA</text>
+  <text x="385" y="274" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827" paint-order="stroke" stroke="#ffffff" stroke-width="6">AD0 &#8594; GND (addr 0x68)</text>
+
+  <!-- MPU6050 pins (right edge) -->
+  <circle cx="250" cy="160" r="4" fill="#24292f"/>
+  <circle cx="250" cy="190" r="4" fill="#24292f"/>
+  <circle cx="250" cy="220" r="4" fill="#24292f"/>
+  <circle cx="250" cy="250" r="4" fill="#24292f"/>
+  <circle cx="250" cy="280" r="4" fill="#24292f"/>
+  <text x="240" y="164" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">VCC</text>
+  <text x="240" y="194" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+  <text x="240" y="224" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SCL</text>
+  <text x="240" y="254" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">SDA</text>
+  <text x="240" y="284" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">AD0</text>
+
+  <!-- ESP32 pins (left edge) -->
+  <circle cx="520" cy="160" r="4" fill="#24292f"/>
+  <circle cx="520" cy="190" r="4" fill="#24292f"/>
+  <circle cx="520" cy="220" r="4" fill="#24292f"/>
+  <circle cx="520" cy="250" r="4" fill="#24292f"/>
+  <circle cx="520" cy="280" r="4" fill="#24292f"/>
+  <text x="530" y="164" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">3V3</text>
+  <text x="530" y="194" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+  <text x="530" y="224" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GPIO22 (SCL)</text>
+  <text x="530" y="254" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GPIO21 (SDA)</text>
+  <text x="530" y="284" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#24292f">GND</text>
+
+  <!-- Callout -->
+  <rect x="60" y="332" width="650" height="62" rx="6" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="72" y="350" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Power the MPU6050 from 3V3 — ESP32 GPIO is not 5 V tolerant (a GY-521 fed 5 V still has 3.3 V I2C</text>
+  <text x="72" y="366" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">pull-ups to its regulator output, but 3V3 is the safe choice). ESP32_Gripper_Teach needs no extra wiring:</text>
+  <text x="72" y="382" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">it uses the on-board BOOT button (GPIO0). MPU-Viewer is AVR-only (Uno/Nano) and does not run on ESP32.</text>
+
+  <!-- Legend -->
+  <rect x="60" y="414" width="12" height="12" fill="#ea580c"/>
+  <text x="78" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827">3V3</text>
+  <rect x="130" y="414" width="12" height="12" fill="#111827"/>
+  <text x="148" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827">GND</text>
+  <rect x="205" y="414" width="12" height="12" fill="#2563eb"/>
+  <text x="223" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827">SDA</text>
+  <rect x="280" y="414" width="12" height="12" fill="#ca8a04"/>
+  <text x="298" y="424" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#111827">SCL</text>
+</svg>
