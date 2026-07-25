@@ -105,6 +105,40 @@ void calibrateIMU() {
   Serial.print(gyroOffsetZ, 2); Serial.println(" rad/s");
 }
 
+void recalibrateGyroBias() {
+  // Gyro bias is orientation-independent, so it is safe to recompute from a
+  // stillness test regardless of how the sensor is mounted. Accel offsets are
+  // deliberately left untouched here: they encode the Z-up assumption from
+  // calibrateIMU() and must not be re-derived from stillness alone (a device
+  // sitting still in a non-Z-up pose would otherwise be forced toward az=9.8,
+  // corrupting roll/pitch). Full accel recalibration stays an explicit,
+  // Z-up setup-time action.
+  const int numSamples = 1000;
+  float gyroXSum = 0, gyroYSum = 0, gyroZSum = 0;
+
+  Serial.println("Recalibrating gyro bias... Keep sensor stationary.");
+  for (int i = 0; i < numSamples; i++) {
+    sensors_event_t a, g, temp;
+    mpu.getEvent(&a, &g, &temp);
+    gyroXSum += g.gyro.x;
+    gyroYSum += g.gyro.y;
+    gyroZSum += g.gyro.z;
+    delay(2);
+  }
+
+  gyroOffsetX = gyroXSum / numSamples;
+  gyroOffsetY = gyroYSum / numSamples;
+  gyroOffsetZ = gyroZSum / numSamples;
+
+  saveCalibration();
+
+  Serial.println("Gyro recalibration complete!");
+  Serial.print("Gyro Offsets (X, Y, Z): ");
+  Serial.print(gyroOffsetX, 2); Serial.print(", ");
+  Serial.print(gyroOffsetY, 2); Serial.print(", ");
+  Serial.print(gyroOffsetZ, 2); Serial.println(" rad/s");
+}
+
 float movingAverage(float* buffer, float newValue) {
   buffer[bufferIndex % WINDOW_SIZE] = newValue;
   float sum = 0;
@@ -226,12 +260,16 @@ void loop() {
   roll  = alpha * (roll  + gyroX * dt * RAD_TO_DEG) + (1 - alpha) * accelRoll;
   pitch = alpha * (pitch + gyroY * dt * RAD_TO_DEG) + (1 - alpha) * accelPitch;
 
-  // Periodic recalibration while stationary (every 5 minutes)
+  // Periodic gyro-bias recalibration while stationary (every 5 minutes).
+  // Only gyro bias is refreshed here; accel offsets are orientation-dependent
+  // (Z-up) and are never recomputed from a stillness test, since "stationary"
+  // does not imply "Z-up". Re-deriving accel offsets here would corrupt
+  // roll/pitch whenever the device rests in any non-Z-up orientation.
   static unsigned long lastCalibrationCheck = 0;
   if (now - lastCalibrationCheck > 300000) {
     if (checkCalibrationNeeded()) {
-      Serial.println("Sensor appears stationary. Recalibrating...");
-      calibrateIMU();
+      Serial.println("Sensor appears stationary. Recalibrating gyro bias...");
+      recalibrateGyroBias();
       primeBuffers();
     }
     // The check/recalibration above blocks for a while; reset the filter
