@@ -189,3 +189,8 @@ Wiring diagrams for this project are in `docs/`. Real build photos go in `docs/p
   that no firewall blocks inbound UDP on that port.
 - **MPU-Viewer on ESP32** — not supported as written: the sketch uses the AVR
   `EEPROM` API without `EEPROM.begin()`.
+
+---
+
+Built by **Kassam Dakhlalah** - Robotics & AI Developer, Dubai UAE. 
+Portfolio: **[kassam-dakhlalah.com](https://kassam-dakhlalah.com)** | [CV](https://kassam-dakhlalah.com/assets/Kassam-Dakhlalah-CV.pdf)
