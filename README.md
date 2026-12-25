@@ -51,6 +51,18 @@ Three sketches for an MPU6050 mounted on the gripper of a 6-DoF robot arm.
 
 No other sensors or actuators are used — the gripper sketches sense and signal but do not drive servos themselves.
 
+### Parts
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="docs/components/gy521.jpg" width="250" alt="GY-521 board with the MPU6050"><br><b>GY-521 (MPU6050)</b><br>Accelerometer, gyroscope, temperature</td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/arduino_uno.jpg" width="250" alt="Arduino Uno R3"><br><b>Arduino Uno</b><br>Demo sketches and <code>MPU-Viewer</code></td>
+    <td align="center" valign="top" width="33%"><img src="docs/components/esp32.jpg" width="250" alt="ESP32 dev board"><br><b>ESP32 dev board</b><br>Gripper suite</td>
+  </tr>
+</table>
+
+The photos show the type of part, not this exact build. Credits: [docs/CREDITS.md](docs/CREDITS.md).
+
 ## Wiring
 
 ### Arduino Uno/Nano (single-axis, combined demos, MPU-Viewer)
@@ -63,7 +75,13 @@ No other sensors or actuators are used — the gripper sketches sense and signal
 | SCL | A5 |
 | AD0 | GND (I2C address 0x68) |
 
-![MPU6050 to Arduino Uno wiring](docs/wiring_uno.svg)
+**Wiring picture**
+
+![MPU6050 to Arduino Uno wiring](docs/wiring_uno.png)
+
+**Schematic**
+
+![MPU6050 to Arduino Uno wiring, schematic](docs/schematic_uno.svg)
 
 ### ESP32 (gripper suite; also valid for the demo sketches on ESP32)
 
@@ -77,14 +95,26 @@ No other sensors or actuators are used — the gripper sketches sense and signal
 | Zero/record button | GPIO0 (BOOT button — already on the dev board) |
 | E-stop output (`ESP32_Gripper_Sensor` only) | GPIO25 → arm controller e-stop input |
 
-![MPU6050 to ESP32 wiring](docs/wiring_esp32.svg)
+**Wiring picture**
+
+![MPU6050 to ESP32 wiring](docs/wiring_esp32.png)
+
+**Schematic**
+
+![MPU6050 to ESP32 wiring, schematic](docs/schematic_esp32.svg)
 
 The gripper sketches call `Wire.begin(21, 22)` explicitly and run I2C at 400 kHz.
 The demo sketches use the board's default I2C pins (A4/A5 on Uno/Nano, 21/22 on ESP32).
 
 Full hookup for `ESP32_Gripper_Sensor` (zero button + e-stop output):
 
-![ESP32 gripper sensor wiring](docs/wiring_gripper.svg)
+**Wiring picture**
+
+![ESP32 gripper sensor wiring](docs/wiring_gripper.png)
+
+**Schematic**
+
+![ESP32 gripper sensor wiring, schematic](docs/schematic_gripper.svg)
 
 ## Required libraries
 
@@ -167,7 +197,7 @@ detection threshold in m/s² (persisted in NVS).
 
 ## Photos
 
-Wiring diagrams for this project are in `docs/`. Real build photos go in `docs/photos/`.
+Wiring pictures, schematics and part photos are in `docs/`. Photos of the real build go in `docs/photos/`.
 
 <!-- Drop photos of your build into docs/photos/ and uncomment:
 ![Assembled build](docs/photos/build.jpg)
